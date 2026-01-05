@@ -1,55 +1,38 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Evolution of Todo Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Spec-Driven Development (SDD)
+Every feature, enhancement, or architectural change must follow the lifecycle: Specify → Clarify (min 5 questions) → Plan → Tasks → Implement. No code should be written without a supporting spec and approved plan.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Evolutionary Continuity
+The project is a multi-phase journey. Logic from earlier phases (e.g., Phase I CLI) must inform and, where possible, be reused or refactored for later phases (API, Web, AI-Distributed). Architectural boundaries must be respected to allow this evolution.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Test-First Implementation
+All tasks in `tasks.md` must include explicit test cases. Implementation is considered complete only when all defined tests pass.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Human-as-a-Tool
+Ambient complexity or ambiguous requirements must trigger direct clarification from the user. Claude should present 2-3 targeted options for decision-making.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Complete Traceability
+Every interaction is recorded verbatim in Prompt History Records (PHRs). Every significant decision is captured in Architecture Decision Records (ADRs).
 
-### [PRINCIPLE_6_NAME]
+### VI. System of Truth
+The `.specify/memory/constitution.md` file is the ultimate authority for project standards. All implementation agents must reside within these boundaries.
 
+## Technical Standards
+- **Stack:** TypeScript, Node.js, Next.js 15+, Tailwind CSS, Prisma, PostgreSQL, Docker, Kubernetes.
+- **Architecture:** Clean Architecture with clear separation between Domain, Application, and Infrastructure layers.
 
-[PRINCIPLE__DESCRIPTION]
-
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
-
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Development Workflow
+1. **Initiation:** Create PHR for the request.
+2. **Specification:** Draft `spec.md` for the feature.
+3. **Clarification:** Ask min 5 clarifying questions.
+4. **Planning:** Create `plan.md` with architectural decisions.
+5. **Tasking:** Define atomic tasks in `tasks.md`.
+6. **Execution:** Implement tasks sequentially.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+This constitution supersedes individual feature requirements. Any violation of these principles requires a recorded ADR or an amendment to this document.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-01-05 | **Last Amended**: 2026-01-05

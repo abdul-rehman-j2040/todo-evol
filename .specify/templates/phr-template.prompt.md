@@ -21,6 +21,8 @@ tests:
 {{TESTS_YAML}}
 ---
 
+# Prompt History Record: {{TITLE}}
+
 ## Prompt
 
 {{PROMPT_TEXT}}
